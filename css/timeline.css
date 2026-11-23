@@ -1,5 +1,5 @@
 /* ============================================
-   TIMELINE.CSS — Main page: hero, timeline, gallery, open-when cards
+   TIMELINE.CSS — Main page: hero, timeline, gallery
    ============================================ */
 
 /* ---- Hero / Landing ---- */
@@ -11,7 +11,7 @@
     text-align: center;
     position: relative;
     z-index: 1;
-    background: radial-gradient(ellipse at 50% 60%, #1e0f28 0%, var(--bg-dark) 70%);
+    background: radial-gradient(ellipse at 50% 60%, var(--hero-glow) 0%, var(--bg-dark) 70%);
 }
 
 .hero-content {
@@ -244,86 +244,6 @@
     font-size: 1.05rem;
 }
 
-/* ---- Open When Cards ---- */
-.secret-notes {
-    position: relative;
-    z-index: 1;
-    padding: 80px 20px 120px;
-}
-
-.secret-notes .section-title {
-    margin-bottom: 50px;
-}
-
-.note-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 24px;
-    max-width: 1100px;
-    margin: 0 auto;
-}
-
-.open-when-card {
-    background: var(--glass-bg);
-    border: 1px dashed rgba(232, 160, 176, 0.3);
-    padding: 35px 30px;
-    border-radius: 16px;
-
-    text-align: center;
-    cursor: pointer;
-    transition: background 0.3s, border-color 0.3s, transform 0.3s;
-
-    text-decoration: none;
-    color: inherit;
-
-    width: 260px;
-    height: 220px;
-    flex: 0 0 260px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    box-sizing: border-box;
-}
-
-.open-when-card:hover {
-    background: rgba(232, 160, 176, 0.07);
-    border-color: rgba(232, 160, 176, 0.5);
-    transform: translateY(-4px);
-}
-
-.open-when-card .card-label {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 0.85rem;
-    color: var(--text-dim);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.open-when-card .card-emotion {
-    font-family: var(--font-script);
-    font-size: 1.8rem;
-    color: var(--accent-blush);
-    line-height: 1.2;
-}
-
-.open-when-card .card-arrow {
-    font-size: 0.7rem;
-    color: var(--text-faint);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-top: 8px;
-    transition: color 0.3s;
-}
-
-.open-when-card:hover .card-arrow {
-    color: var(--accent-rose);
-}
-
 /* ---- Continue Button ---- */
 .continue-section {
     position: relative;
@@ -345,7 +265,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.85);
+    background: var(--modal-bg);
     z-index: 1000;
     justify-content: center;
     align-items: center;
@@ -401,8 +321,6 @@
 
     .timeline-dot { left: 18px; }
 
-    .note-grid { flex-direction: column; align-items: center; }
-    .open-when-card { max-width: 320px; width: 100%; }
 }
 
 /* ============================================
@@ -514,35 +432,6 @@
     }
 
 
-    /* ---- Open When Cards ---- */
-    .secret-notes {
-        padding: 120px 40px 160px;
-    }
-
-    .note-grid {
-        max-width: 1200px;
-        gap: 40px;
-    }
-
-    .open-when-card {
-        padding: 50px 40px;
-        border-radius: 22px;
-        max-width: 330px;
-    }
-
-    .open-when-card .card-label {
-        font-size: 1rem;
-    }
-
-    .open-when-card .card-emotion {
-        font-size: 2.5rem;
-    }
-
-    .open-when-card .card-arrow {
-        font-size: 0.85rem;
-    }
-
-
     /* ---- Modal ---- */
     .modal-content {
         max-width: 1100px;
@@ -550,75 +439,5 @@
 
     .modal-caption {
         font-size: 1.4rem;
-    }
-}
-
-/* ============================================
-   NEW LETTERS SECTION & LATEST CARD EMPHASIS
-   ============================================ */
-
-/* Distinct bordered wrapping section */
-.new-letters-section {
-    max-width: 1140px;
-    margin: 40px auto;
-    padding: 60px 30px;
-    background: rgba(255, 255, 255, 0.02); /* Very soft variation of var(--glass-bg) */
-    border: 1px dashed rgba(232, 160, 176, 0.25); /* Elegant accent border color */
-    border-radius: 24px;
-}
-
-/* Base adjustment override for padding overlap since we wrapped it */
-.new-letters-section.secret-notes {
-    padding-top: 60px;
-    padding-bottom: 60px;
-}
-
-/* --- Latest Card Styling --- */
-.open-when-card.latest-letter {
-    position: relative;
-    border: 1px solid var(--accent-rose) !important;
-    background: rgba(232, 160, 176, 0.05) !important;
-    box-shadow: 0 0 20px rgba(232, 160, 176, 0.15), 
-                inset 0 0 15px rgba(232, 160, 176, 0.05);
-    transform: scale(1.02);
-    /* gentlePulse is a default animation defined in main.css */
-    animation: gentlePulse 3s infinite ease-in-out; 
-}
-
-/* Maintaining the hover elevate while increasing glow strength */
-.open-when-card.latest-letter:hover {
-    transform: translateY(-6px) scale(1.04);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 
-                0 0 25px rgba(232, 160, 176, 0.3);
-    border-color: rgba(232, 160, 176, 0.8) !important;
-}
-
-/* Decorative badge shifting slightly outside onto the card borders */
-.open-when-card.latest-letter .card-badge {
-    position: absolute;
-    top: -10px;        /* Moves it up to str住 the top border */
-    right: -10px;      /* Moves it out to str住 the right border */
-    background: var(--accent-rose);
-    color: #07060a; 
-    font-size: 0.65rem;
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 3px 12px;
-    border-radius: 20px;
-    box-shadow: 0 4px 10px rgba(232, 160, 176, 0.4);
-    z-index: 2;        /* Layer it cleanly over the card edge */
-}
-
-/* Ensuring spacing scales gracefully on high-res displays */
-@media (min-width: 1400px) {
-    .new-letters-section {
-        max-width: 1280px;
-        padding: 80px 40px;
-    }
-    .open-when-card.latest-letter .card-badge {
-        font-size: 0.75rem;
-        top: -12px;    /* Slightly more aggressive offset for larger cards */
-        right: -12px;
     }
 }

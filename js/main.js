@@ -20,7 +20,7 @@ beginBtn.addEventListener('click', () => {
     setTimeout(() => {
         heroSection.classList.add('hidden');
         mainContent.classList.remove('hidden');
-        window.scrollTo({ top: 0 });
+        window.scrollTo({ top: 0, behavior: 'instant' });
         checkReveal(); // trigger visible elements immediately
     }, 900);
 });
@@ -36,6 +36,17 @@ function checkReveal() {
 }
 
 window.addEventListener('scroll', checkReveal, { passive: true });
+
+// A letter's back link returns directly to the collection, past the welcome screen.
+function showLettersOnReturn() {
+    if (window.location.hash !== '#letters') return;
+    heroSection.classList.add('hidden');
+    mainContent.classList.remove('hidden');
+    checkReveal();
+}
+
+showLettersOnReturn();
+window.addEventListener('hashchange', showLettersOnReturn);
 
 // ---- Memory Modal ----
 // Data for each timeline memory.

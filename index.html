@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/theme.js?v=20261123-compact"></script>
     <title>Our Journey</title>
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/timeline.css">
+    <link rel="stylesheet" href="css/main.css?v=20261123-compact">
+    <link rel="stylesheet" href="css/timeline.css?v=20261123-compact">
+    <link rel="stylesheet" href="css/letters.css?v=20261123-centered">
 </head>
 <body>
 
@@ -23,206 +25,40 @@
 
     <main id="mainContent" class="hidden">
         
-      <!-- New Letters Section -->
-        <section class="secret-notes new-letters-section">
-            <h2 class="section-title">✨New Letters💖 for Lovelove :></h2>
-            <div class="note-grid">
-                <a href="letters/feel-alone.html" style="text-decoration:none;">
-                    <div class="open-when-card reveal">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Feel Alone</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/feel-tired.html" style="text-decoration:none;">
-                    <div class="open-when-card reveal">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Feel Tired</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/we-busy.html" style="text-decoration:none;">
-                    <div class="open-when-card reveal">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">We Are Busy</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/need-assurance.html" style="text-decoration:none;">
-                    <div class="open-when-card reveal">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Need Assurance</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                 <a href="letters/cant-sleep.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Can't Sleep</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                  <a href="letters/against-you.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">The World Is Against You</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
+        <section id="letters" class="letters-section" aria-labelledby="lettersTitle">
+            <header class="letters-heading">
+                <h2 id="lettersTitle">Open when...</h2>
+            </header>
 
-                </a>
-                  <a href="letters/sit-in-silence.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Need Someone to Sit With</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
+            <div class="letters-layout">
+                <aside class="weekly-letter" aria-labelledby="weeklyLetterTitle">
+                    <span id="weeklyArrival" class="weekly-arrival">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="6" width="18" height="13" rx="2"/>
+                            <path d="m3 7 9 7 9-7M8 3h8"/>
+                        </svg>
+                        Just arrived
+                    </span>
+                    <h3 id="weeklyLetterTitle">Letter of the Week</h3>
+                    <div id="featuredLetter"></div>
+                </aside>
 
-                </a>
-                  <a href="letters/left-behind.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Feel Left Behind</span>
-                        <span class="card-arrow">Read More →</span>
+                <div class="letters-archive">
+                    <div class="archive-heading">
+                        <div>
+                            <h3>Our little collection</h3>
+                            <p id="letterCount"></p>
+                        </div>
+                        <label class="month-filter" for="letterMonthFilter">
+                            <span class="visually-hidden">Browse letters by month</span>
+                            <select id="letterMonthFilter">
+                                <option value="all">All months</option>
+                            </select>
+                        </label>
                     </div>
-                </a>
-
-                  </a>
-                  <a href="letters/feel-unlovable.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Feel Unlovable</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/need-more-assurance.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Need More Assurance</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                 <a href="letters/feel-im-tired.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Feel I'm Tired of You</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/mad-at-me.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You're Mad at me</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/feel-insecure.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Feel Insecure</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/spend-time.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You're Excited to Spend Time</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/im-busy.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Miss Me and I'm Busy</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/need-hope.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Need Hope</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/wonder.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Can't See What I See</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/bad-day.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You've Had a Bad Day</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/our-future.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Think About Our Future</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/feel-stuck.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Feel Stuck in Life</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/miss-us.html" style="text-decoration:none;">
-                    <div class="open-when-card">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Miss Us</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/miss-hugs.html" style="text-decoration:none;">
-                    <!-- 'latest-letter' wrapper class added here -->
-                    <div class="open-when-card latest-letter reveal">
-                        <span class="card-badge">Latest</span>
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Miss my Hugs</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-         <section class="secret-notes">
-            <h2 class="section-title">Open When...</h2>
-            <div class="note-grid">
-                <a href="letters/miss-you.html" style="text-decoration:none;">
-                    <div class="open-when-card reveal">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You Miss Me</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/doubt-us.html" style="text-decoration:none;">
-                    <div class="open-when-card reveal">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You doubt us</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                <a href="letters/we-fight.html" style="text-decoration:none;">
-                    <div class="open-when-card reveal">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">We fight</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
-                 <a href="letters/feel-sad.html" style="text-decoration:none;">
-                    <div class="open-when-card reveal">
-                        <span class="card-label">Open When</span>
-                        <span class="card-emotion">You're sad</span>
-                        <span class="card-arrow">Read More →</span>
-                    </div>
-                </a>
+                    <p id="letterFilterStatus" class="visually-hidden" role="status" aria-live="polite"></p>
+                    <div id="letterMonths" class="letter-months" role="region" aria-label="Letters by month, newest first" tabindex="0"></div>
+                </div>
             </div>
         </section>
 
@@ -970,7 +806,9 @@ Thank you, love, for every memory we shared together. These few months we spent 
         </div>
     </div>
 
-    <script src="js/particles.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/particles.js?v=20261123-compact"></script>
+    <script src="js/letters-data.js?v=20261123-hearts"></script>
+    <script src="js/letters.js?v=20261123-arrival"></script>
+    <script src="js/main.js?v=20261123-compact"></script>
 </body>
 </html>

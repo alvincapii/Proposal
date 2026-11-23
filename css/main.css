@@ -5,6 +5,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&family=Sacramento&display=swap');
 
 :root {
+    color-scheme: dark;
     /* Colors */
     --bg-dark:        #07060a;
     --bg-mid:         #110d18;
@@ -16,11 +17,51 @@
     --text-main:      #f0eaf2;
     --text-dim:       #8a7a90;
     --text-faint:     #4a3d52;
+    --surface-solid:  #18121f;
+    --hero-glow:      #1e0f28;
+    --modal-bg:       rgba(7, 6, 10, 0.9);
+    --particle-opacity: 0.6;
+    --section-bg:     #130e1b;
+    --section-border: #38283f;
+    --section-muted:  #b4a0bb;
+    --section-grain:  #d5bbdc0a;
+    --weekly-bg:      linear-gradient(150deg, #281b2d, #1a1422);
+    --weekly-border:  #523746;
+    --envelope-shadow: #0004;
+    --envelope-hover-shadow: #0006;
+    --archive-scrollbar: #62485e;
 
     /* Typography */
     --font-serif:     'Cormorant Garamond', serif;
     --font-sans:      'Jost', sans-serif;
     --font-script:    'Sacramento', cursive;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg-dark:        #fbf6f1;
+    --bg-mid:         #f1e7ee;
+    --accent-rose:    #984762;
+    --accent-blush:   #79405b;
+    --accent-gold:    #927040;
+    --glass-bg:       rgba(255, 255, 255, 0.75);
+    --glass-border:   rgba(107, 67, 95, 0.18);
+    --text-main:      #382c40;
+    --text-dim:       #725e79;
+    --text-faint:     #816987;
+    --surface-solid:  #fffaf4;
+    --hero-glow:      #f3dce5;
+    --modal-bg:       rgba(247, 237, 241, 0.94);
+    --particle-opacity: 0.28;
+    --section-bg:     #faf5ed;
+    --section-border: #dfcfc5;
+    --section-muted:  #78626b;
+    --section-grain:  #a47c6520;
+    --weekly-bg:      linear-gradient(150deg, #f7e8e3b3, #fffaf273);
+    --weekly-border:  #d9bdba;
+    --envelope-shadow: #5945371c;
+    --envelope-hover-shadow: #5945372e;
+    --archive-scrollbar: #c6aaa0;
 }
 
 *, *::before, *::after {
@@ -50,7 +91,70 @@ body {
     left: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.6;
+    opacity: var(--particle-opacity);
+}
+
+/* ---- Site-wide light switch ---- */
+.theme-switch {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(20px, env(safe-area-inset-right));
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    background: var(--surface-solid);
+    box-shadow: 0 4px 18px #0002;
+    color: var(--text-main);
+    font: 400 0.875rem var(--font-sans);
+    cursor: pointer;
+}
+
+.theme-switch-track {
+    position: relative;
+    width: 36px;
+    height: 22px;
+    border-radius: 20px;
+    background: var(--bg-dark);
+    border: 1px solid var(--section-border);
+}
+
+.theme-switch-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-rose);
+    color: var(--bg-dark);
+    transition: transform 180ms ease;
+}
+
+.theme-switch-thumb svg { width: 14px; height: 14px; }
+.theme-switch[aria-checked="true"] .theme-switch-thumb { transform: translateX(14px); }
+.theme-switch:hover { border-color: var(--accent-rose); }
+.theme-switch:focus-visible { outline: 2px solid var(--accent-rose); outline-offset: 4px; }
+
+.theme-switch--section {
+    position: static;
+    flex-shrink: 0;
+    z-index: auto;
+    box-shadow: none;
+}
+
+@media (max-width: 700px) {
+    .theme-switch { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-switch-thumb { transition: none; }
 }
 
 /* ---- Page Transition Overlay ---- */
@@ -70,6 +174,15 @@ body {
 
 /* ---- Shared Utility Classes ---- */
 .hidden { display: none !important; }
+
+.letter-written-date {
+    display: block;
+    margin-top: 8px;
+    color: var(--accent-rose);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 400;
+}
 
 .reveal {
     opacity: 0;

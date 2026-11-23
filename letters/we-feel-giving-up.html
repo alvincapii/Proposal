@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../js/theme.js?v=20261123-compact"></script>
+    <title>A Letter for You</title>
+    <link rel="stylesheet" href="../css/main.css?v=20261123-compact">
+    <style>
+        /* In-line CSS to ensure seamless UI with your glassmorphism theme */
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .letter-container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            margin: 40px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .back-link {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            color: var(--accent-rose);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 0.7;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .letter-label {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        .letter-category {
+            font-family: var(--font-script);
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            color: var(--accent-blush);
+            margin: 10px 0;
+        }
+
+        .letter-body {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-main);
+            white-space: pre-wrap; /* Preserves line breaks for a letter feel */
+        }
+
+        .letter-footer {
+            margin-top: 40px;
+            text-align: right;
+            font-family: var(--font-script);
+            font-size: 1.8rem;
+            color: var(--accent-rose);
+        }
+
+        /* Page Transition Overlay */
+        .page-transition-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .page-transition-overlay.fade-out {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+            /* ===============================
+            FIX: LETTER PAGE LAYOUT ISSUES
+            =============================== */
+
+            /* Fix page scrolling + prevent vertical centering issues */
+            body {
+                align-items: flex-start !important;
+                overflow-y: auto !important;
+            }
+
+            /* Make letter container behave better on long content */
+            .letter-container {
+                margin: 100px 20px 60px !important;
+            }
+
+            /* Fix back button so it's always visible and clickable */
+            .back-link {
+                position: absolute !important;
+                top: 20px !important;
+                left: 20px !important;
+
+                z-index: 10;
+            }
+
+            /* Optional: makes long letters feel nicer (scroll inside card instead of breaking page) */
+            .letter-body {
+                max-height: 65vh;
+                overflow-y: auto;
+                padding-right: 10px;
+                text-align: justify;
+            }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="particleCanvas"></canvas>
+    <div id="transitionOverlay" class="page-transition-overlay"></div>
+
+    <div class="letter-container">
+        <a href="../index.html#letters" class="back-link" onclick="goBack(event)">Back to Letters</a>
+
+        <div class="letter-header">
+            <span class="letter-label">Open When</span>
+            <h1 class="letter-category">We Feel We're Ready to Give up</h1>
+        </div>
+
+        <div class="letter-body">
+If we’re reading this letter and if one of us decided to open it because things have gotten difficult again, then maybe we’re at one of those moments where loving each other feels a little heavier than it should. Maybe we’ve had another disagreement; maybe we’re both exhausted from trying to understand each other, or maybe we’ve reached that point where we don’t know what else to say or do anymore.
+
+If that’s what’s happening ngayon, I want us to remember love na we didn’t start loving each other just to end up hurting one another. We loved each other kasi we found something beautiful in each other, something that made us want to stay, to grow, and to even imagine a future life together with patpat and alli. Things just became more complicated than we ever expected, we’ve made mistakes, we’ve misunderstood each other, and sometimes we’ve allowed our frustrations, emotions, tears, and fears to speak louder than our love.
+
+There were a lot of moments that questioned whether we could still make this work. Moments when saying sorry doesn’t seem enough anymore, when reassurance doesn’t feel as comforting as it used to, and when even saying I love you feels a little sad :< I hope we don’t forget that we’re two people who are still learning how to love each other properly, how to communicate without hurting one another, how to understand feelings that sometimes pati tayo nahihirapan i-explain. It’s just that learning can be difficult, especially when everything is at stake. 
+
+I’m sorry lovelove ko for the times I’ve made you feel loving me was difficult, for the moments when I became defensive instead of listening, when I became quiet kasi I didn’t know what to say, and when I allowed my fear of making another mistake stop me from giving you the comfort you needed. I know that my intentions will never erase the hurt my actions may have caused, and I don’t want you to feel like you have to keep explaining the same things just to be understood.
+
+If we’re both tired right now, that’s okay lovee, we don’t have to figure everything out agad. We don’t have to force ourselves to have the perfect conversation when we’re already emotionally tired. Maybe sometimes what we need isn’t another argument; maybe we just need more patience, rest, and hugs. 
+
+I chose this quote for us, love: “The course of true love never did run smooth”, kasi I think it’s something na we need to remember. When I first read it, I thought about how love isn’t always going to be as easy as we imagine it would be, kahit na tayo ang meron ang isa’t isa. For me, this quote is a reminder that experiencing hardships means that love is imperfect, and sometimes, we have to learn things about ourselves and each other that we wouldn’t have learned if everything had always been easy. 
+
+If we’re opening this letter because we feel like giving up again, can we hold each other’s hand for a while and sit together quietly? :< Samahan mo patpat po and sasamahan ko din si alli, i’m sure they both feel lonely ngayon :< I hope that whenever we look at each other, even during our most difficult moments, we can still recognize the two people who once fell in love and wanted nothing more than to make each other happy :<  
+        </div>
+
+        <div class="letter-footer">
+            With love, Alvin
+        </div>
+    </div>
+
+    <script src="../js/particles.js?v=20261123-compact"></script>
+    <script>
+        // In-line JS to handle transitions and particles
+        function goBack(e) {
+            e.preventDefault();
+            const overlay = document.getElementById('transitionOverlay');
+            overlay.classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = '../index.html#letters';
+            }, 600);
+        }
+
+        // Initialize particles on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ensure particles.js is loaded and the canvas exists
+            if (window.initParticles) {
+                window.initParticles();
+            }
+        });
+    </script>
+    <script src="../js/letters-data.js?v=20261123-compact"></script>
+    <script src="../js/letter-details.js?v=20261123-compact"></script>
+</body>
+</html>

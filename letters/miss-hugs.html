@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../js/theme.js?v=20261123-compact"></script>
     <title>A Letter for You</title>
-    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="../css/main.css?v=20261123-compact">
     <style>
         /* In-line CSS to ensure seamless UI with your glassmorphism theme */
         body {
@@ -164,7 +165,7 @@
     <div id="transitionOverlay" class="page-transition-overlay"></div>
 
     <div class="letter-container">
-        <a href="#" class="back-link" onclick="goBack(event)">← Back to Timeline</a>
+        <a href="../index.html#letters" class="back-link" onclick="goBack(event)">Back to Letters</a>
 
         <div class="letter-header">
             <span class="letter-label">Open When</span>
@@ -193,7 +194,7 @@ I miss holding you, lovelove ko. Hopefully, it won't be too long before I can ho
         </div>
     </div>
 
-    <script src="js/particles.js"></script>
+    <script src="../js/particles.js?v=20261123-compact"></script>
     <script>
         // In-line JS to handle transitions and particles
         function goBack(e) {
@@ -201,7 +202,7 @@ I miss holding you, lovelove ko. Hopefully, it won't be too long before I can ho
             const overlay = document.getElementById('transitionOverlay');
             overlay.classList.add('fade-out');
             setTimeout(() => {
-                window.location.href = '../index.html';
+                window.location.href = '../index.html#letters';
             }, 600);
         }
 
@@ -213,5 +214,7 @@ I miss holding you, lovelove ko. Hopefully, it won't be too long before I can ho
             }
         });
     </script>
+    <script src="../js/letters-data.js?v=20261123-compact"></script>
+    <script src="../js/letter-details.js?v=20261123-compact"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
    ============================================ */
 
 body {
-    background: radial-gradient(ellipse at 50% 50%, #1f0a2a 0%, #07060a 65%);
+    background: radial-gradient(ellipse at 50% 50%, var(--hero-glow) 0%, var(--bg-dark) 65%);
     overflow: hidden; /* full-screen cinematic */
 }
 
@@ -157,7 +157,7 @@ body {
     align-items: center;
     text-align: center;
     z-index: 100;
-    background: radial-gradient(ellipse at center, rgba(31, 10, 42, 0.95) 0%, rgba(7,6,10,0.97) 70%);
+    background: radial-gradient(ellipse at center, var(--hero-glow) 0%, var(--bg-dark) 70%);
     opacity: 0;
     pointer-events: none;
     transition: opacity 1.2s ease;
@@ -222,7 +222,7 @@ body {
 .qr-popup {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.85);
+    background: var(--modal-bg);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -238,7 +238,7 @@ body {
 }
 
 .qr-card {
-    background: var(--glass-bg);
+    background: var(--surface-solid);
     border: 1px solid var(--glass-border);
     backdrop-filter: blur(15px);
     padding: 35px;
@@ -294,7 +294,7 @@ body {
 .letter-popup {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.85);
+    background: var(--modal-bg);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -311,7 +311,7 @@ body {
 }
 
 .letter-card {
-    background: var(--glass-bg);
+    background: var(--surface-solid);
     border: 1px solid var(--glass-border);
     backdrop-filter: blur(15px);
     padding: 40px;

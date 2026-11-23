@@ -1,0 +1,408 @@
+/* A little stationery drawer at the beginning of our story. */
+.letters-section {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: min(960px, calc(100% - 40px));
+    height: calc(100svh - 40px);
+    margin: 20px auto 0;
+    scroll-margin-top: 24px;
+    padding: 18px;
+    overflow: hidden;
+    color: var(--text-main);
+    border: 1px solid var(--section-border);
+    border-radius: 20px;
+    background: var(--section-bg);
+    background-image: radial-gradient(var(--section-grain) 0.65px, transparent 0.65px);
+    background-size: 7px 7px;
+    box-shadow: 0 24px 80px #0004;
+}
+
+.letters-heading {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--section-border);
+}
+
+.letters-heading h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.7rem, 2.8vw, 2.15rem);
+    line-height: 1.15;
+    margin: 0;
+}
+
+.letters-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.5fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.weekly-letter {
+    position: static;
+    align-self: center;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 16px;
+    border: 1px solid var(--weekly-border);
+    border-radius: 14px;
+    background: var(--weekly-bg);
+    text-align: center;
+}
+
+.weekly-letter h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 1.8vw, 1.55rem);
+    line-height: 1.15;
+    font-weight: 400;
+    margin: 0;
+}
+
+.weekly-arrival {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding: 4px 10px;
+    border: 1px solid var(--weekly-border);
+    border-radius: 20px;
+    background: var(--glass-bg);
+    color: var(--accent-rose);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+}
+
+.weekly-arrival svg { width: 16px; height: 16px; }
+
+.envelope-postmark {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    display: grid;
+    place-content: center;
+    width: 40px;
+    height: 40px;
+    border: 3px double currentColor;
+    border-radius: 50%;
+    color: var(--ink);
+    opacity: 0.7;
+    transform: rotate(12deg);
+    font: 400 0.625rem / 1.3 var(--font-sans);
+    letter-spacing: 0.08em;
+    white-space: pre-line;
+    pointer-events: none;
+}
+
+.envelope-postmark::after {
+    content: '✦';
+    position: absolute;
+    left: -10px;
+    bottom: -3px;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+#featuredLetter { width: 100%; max-width: 236px; margin: 14px auto 0; }
+
+.letters-archive {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}
+
+.archive-heading {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 12px;
+}
+
+.archive-heading h3 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.archive-heading p {
+    color: var(--section-muted);
+    font-size: 0.875rem;
+    margin-top: 4px;
+}
+
+.month-filter { position: relative; flex-shrink: 0; }
+.month-filter::after {
+    content: '';
+    position: absolute;
+    right: 14px;
+    top: 17px;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid var(--section-muted);
+    border-bottom: 1.5px solid var(--section-muted);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.month-filter select {
+    appearance: none;
+    max-width: 100%;
+    padding: 10px 32px 10px 13px;
+    border: 1px solid var(--section-border);
+    border-radius: 8px;
+    background: var(--surface-solid);
+    font: 400 0.875rem var(--font-sans);
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.letter-month:not([hidden]) ~ .letter-month:not([hidden]) { margin-top: 18px; }
+.letter-month[hidden] { display: none; }
+
+.letter-month-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--section-border);
+}
+
+.letter-month-meta {
+    font: 400 0.875rem var(--font-sans);
+    color: var(--section-muted);
+}
+
+.month-envelopes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 12px;
+    padding: 4px;
+}
+
+.envelope-link {
+    --paper: #543641;
+    --flap: #68424e;
+    --fold: #49303b;
+    --ink: #f5d9e2;
+    display: block;
+    min-width: 0;
+    color: var(--ink);
+    text-decoration: none;
+    text-align: center;
+    border-radius: 8px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-blue { --paper: #33465f; --flap: #415c79; --fold: #2c3d54; --ink: #dbe9f8; }
+.envelope-butter { --paper: #574a31; --flap: #6a5b38; --fold: #4b402b; --ink: #f6e7b5; }
+.envelope-sage { --paper: #374d42; --flap: #4a6352; --fold: #2f4238; --ink: #dfedda; }
+.envelope-lavender { --paper: #493a5d; --flap: #5e4d75; --fold: #3f3251; --ink: #ecdff8; }
+
+:root[data-theme="light"] .envelope-rose { --paper: #edc3bd; --flap: #e3aba4; --fold: #e8b8b1; --ink: #673e43; }
+:root[data-theme="light"] .envelope-blue { --paper: #c6daea; --flap: #aac8e1; --fold: #bed3e4; --ink: #304f68; }
+:root[data-theme="light"] .envelope-butter { --paper: #f1e3a4; --flap: #e8d483; --fold: #eada98; --ink: #625321; }
+:root[data-theme="light"] .envelope-sage { --paper: #d1dfc5; --flap: #b7cda9; --fold: #c6d7b9; --ink: #40583b; }
+:root[data-theme="light"] .envelope-lavender { --paper: #ddd1e9; --flap: #c6b5da; --fold: #d3c6e0; --ink: #594369; }
+
+.envelope {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.4;
+    min-height: 130px;
+    border-radius: 7px 7px 9px 9px;
+    background: var(--paper);
+    box-shadow: 0 7px 10px var(--envelope-shadow), inset 0 0 0 1px #ffffff12;
+    transform: rotate(-1.5deg);
+    transition: transform 250ms ease, box-shadow 250ms ease;
+    isolation: isolate;
+}
+
+.envelope::before, .envelope::after, .envelope-folds {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.envelope-folds {
+    background: var(--fold);
+    clip-path: polygon(0 0, 50% 55%, 0 100%, 100% 100%, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    opacity: 0.65;
+}
+
+.envelope::before {
+    background: var(--flap);
+    clip-path: polygon(0 0, 100% 0, 50% 49%);
+    z-index: 1;
+}
+
+.envelope::after {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.2' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+    opacity: 0.13;
+    z-index: 4;
+}
+
+.envelope-seal {
+    position: absolute;
+    z-index: 3;
+    top: 46%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 48% 52% 49% 51%;
+    border: 3px solid #d98971;
+    background: radial-gradient(circle at 34% 28%, #d56c52, #b54d39 78%);
+    box-shadow: 0 2px 4px #653b3a4d, inset 0 1px 1px #f8b99c;
+    transform: translate(-50%, -50%) rotate(6deg);
+    color: #ffe0a1;
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    line-height: 1;
+    text-shadow: 0 1px 1px #74342780;
+}
+
+.envelope-address {
+    position: absolute;
+    inset: 58% 7px 7px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.envelope-label {
+    font-family: var(--font-serif);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.envelope-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1rem, 1.2vw, 1.05rem);
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+.envelope-date {
+    display: block;
+    margin-top: 8px;
+    color: var(--section-muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.envelope-link:nth-child(3n + 2) .envelope { transform: rotate(1.3deg); }
+.envelope-link:nth-child(3n) .envelope { transform: rotate(-0.7deg); }
+.envelope-link:hover .envelope, .envelope-link:focus-visible .envelope {
+    transform: translateY(-5px) rotate(0);
+    box-shadow: 0 13px 18px var(--envelope-hover-shadow);
+}
+
+.envelope-link:focus-visible, .month-filter select:focus-visible, .letter-months:focus-visible {
+    outline: 3px solid var(--accent-rose);
+    outline-offset: 7px;
+}
+
+.envelope-featured .envelope { aspect-ratio: 1.4; min-height: 184px; }
+.envelope-featured .envelope-address { inset: 58% 12px 10px; gap: 4px; }
+.envelope-featured .envelope-seal { width: 36px; height: 36px; font-size: 1.35rem; border-width: 3px; }
+.envelope-featured .envelope-label { font-size: 0.75rem; }
+.envelope-featured .envelope-title { font-size: 1.3rem; }
+.envelope-featured .envelope-date { margin-top: 10px; font-size: 0.875rem; }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.letter-months {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--archive-scrollbar) transparent;
+    padding: 4px 10px 12px 4px;
+}
+
+@media (max-width: 1000px) {
+    .letters-layout { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 20px; }
+    .month-envelopes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .archive-heading { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 700px) {
+    .letters-section { width: calc(100% - 24px); height: min(740px, calc(100svh - 24px)); margin-top: 12px; padding: 14px; border-radius: 16px; }
+    .letters-heading { margin-bottom: 12px; padding-bottom: 10px; }
+    .letters-heading h2 { font-size: 1.7rem; }
+    .letters-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
+    .weekly-letter { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 12px; padding: 12px; }
+    .weekly-arrival { grid-column: 1; grid-row: 1; justify-self: center; align-self: end; padding: 3px 6px; font-size: 0.75rem; }
+    .weekly-letter h3 { grid-column: 1; grid-row: 2; align-self: start; font-size: 1.35rem; }
+    #featuredLetter { grid-column: 2; grid-row: 1 / span 2; max-width: 180px; margin: 0; }
+    .envelope-featured .envelope { min-height: 140px; }
+    .envelope-featured .envelope-address { inset: 55% 6px 7px; }
+    .envelope-featured .envelope-title { font-size: 1rem; }
+    .envelope-featured .envelope-seal { width: 30px; height: 30px; font-size: 1.1rem; top: 44%; }
+    .envelope-postmark { width: 30px; height: 30px; top: 7px; right: 7px; border-width: 2px; font-size: 0.5rem; }
+    .envelope-postmark::after { font-size: 1rem; left: -8px; }
+    .archive-heading { flex-direction: row; align-items: center; gap: 10px; }
+    .archive-heading h3 { font-size: 1.3rem; }
+    .archive-heading p { max-width: 18ch; }
+    .month-envelopes { gap: 16px 12px; }
+    .envelope { min-height: 140px; }
+    .envelope-address { inset: 56% 7px 7px; }
+    .envelope-title { font-size: 1rem; line-height: 1.15; }
+    .envelope-seal { top: 44%; }
+}
+
+@media (max-width: 370px) {
+    .letters-section { padding: 12px; }
+    .archive-heading { align-items: flex-start; flex-direction: column; }
+    .archive-heading p { max-width: none; }
+    .month-envelopes { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .envelope-title { font-size: 1.2rem; }
+    .envelope-date { font-size: 0.8125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .envelope { transition: none; }
+}
