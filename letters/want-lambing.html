@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../js/theme.js?v=20261123-compact"></script>
+    <title>Open if You Want Lambing — A Letter for You</title>
+    <link rel="stylesheet" href="../css/main.css?v=20261123-compact">
+    <style>
+        /* In-line CSS to ensure seamless UI with your glassmorphism theme */
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .letter-container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            margin: 40px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .back-link {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            color: var(--accent-rose);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 0.7;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .letter-label {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        .letter-category {
+            font-family: var(--font-script);
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            color: var(--accent-blush);
+            margin: 10px 0;
+        }
+
+        .letter-body {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-main);
+            white-space: pre-wrap; /* Preserves line breaks for a letter feel */
+        }
+
+        .letter-footer {
+            margin-top: 40px;
+            text-align: right;
+            font-family: var(--font-script);
+            font-size: 1.8rem;
+            color: var(--accent-rose);
+        }
+
+        /* Page Transition Overlay */
+        .page-transition-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .page-transition-overlay.fade-out {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+            /* ===============================
+            FIX: LETTER PAGE LAYOUT ISSUES
+            =============================== */
+
+            /* Fix page scrolling + prevent vertical centering issues */
+            body {
+                align-items: flex-start !important;
+                overflow-y: auto !important;
+            }
+
+            /* Make letter container behave better on long content */
+            .letter-container {
+                margin: 100px 20px 60px !important;
+            }
+
+            /* Fix back button so it's always visible and clickable */
+            .back-link {
+                position: absolute !important;
+                top: 20px !important;
+                left: 20px !important;
+
+                z-index: 10;
+            }
+
+            /* Optional: makes long letters feel nicer (scroll inside card instead of breaking page) */
+            .letter-body {
+                max-height: 65vh;
+                overflow-y: auto;
+                padding-right: 10px;
+                text-align: justify;
+            }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="particleCanvas"></canvas>
+    <div id="transitionOverlay" class="page-transition-overlay"></div>
+
+    <div class="letter-container">
+        <a href="../index.html#letters" class="back-link" onclick="goBack(event)">Back to Letters</a>
+
+        <div class="letter-header">
+            <span class="letter-label">Open if</span>
+            <h1 class="letter-category">You Want Lambing</h1>
+        </div>
+
+        <div class="letter-body">
+Come here lovelove ko :&lt; tabihan po ikaw ni taptap. Patpat will lift his arms around you para you can rest and feel his warmth. I’d pull the blanket over your shoulder, and kiss your forehead para alli can feel peace. I love you love.
+
+I’m really happy it’s you and it’s still you. Kahit nasa call lang tayo the other day we were making each other feel really loved by saying assurances and kisses. I want more of those with you :&lt; Kahit nasa call tayo and we’re both doing our own thing, I like knowing it’s your voice I’ll hear every single time we hop on a call.
+
+Ang ganda-ganda mo lovelove ko, I hope one day you’ll see that and realize na you’re really pretty palaaa. You’re the cutest. I love hearing you laugh, lalo na kapag aku rin natatawa and tumatawa tayo na parang baliw. I love you always, I love you just as much on your quiet days. If quiet day ni Alli ngayon, tabi lang po ikaw ni patpat. You can cry sa chest ni patpat if you feel the need to do thatt. If I was there, you can bury your face in my shirt if you wantt, I’ll rub your back ng dahan-dahan and I’ll give you kisses sa top ng head mo.
+
+The quote me want to share with you today is fairly simple: “I carry your heart with me”. Me picked this kasi kahit magkaiba tayo ng ginagawa or ilang oras tayong di magkausap, kasama pa rin kita sa araw ko, love. Sometimes I’ll see something interesting or funny tapos naiisip ko na matatawa rin ikaw and makikita mo rin yun if magkasama tayo, o kaya i’ll eat something yummy and I’ll wish you were there beside me to taste it too. I like that even when I’m busy doing my own thing, may little moments pa rin na sayo agad napupunta yung isip ko, and I get reminded of how great and sweet it is to be loved by someone like you.
+
+Me wrote this part especially for when you miss me and wala ako sa call to say it myself. I love you love, mahal na mahal kita po. I love being your patpat; I like that yung nickname natin sa isa’t isa is unique compared to how people refer to us. I like that seeing orange and gray cats immediately remind me of patpat and alli. Me give you tons of kisses baby, me kiss u on your left cheek, mwa, right cheek naman, mwa, and sa nose, mwaa, and then sa lips, mwamwamwamwa omg I love my baby alli so much.
+
+I love you lovelove ko, yakap muna ikaw ni patpat ng sobrang higpit bago ikaw alis, ibubulong ko sayo na mahal na mahal kita and ikikiss kita ng marami :&lt; Pag narinig ko ulit voice mo, I hope na you’ll greet me with the same excitement when you met me for the first time too :&gt; I hope pag narinig mo naman ulit ang voice ni patpat, mapapawi lahat ng pagod na nararamdaman ni Alli. I hope when you hear me say “hello baby alliiii” you’ll smile and get reminded of how much Patpat loves and yearns for you. If sleepy man ikaw ngayon, busy, or gusto mo lang magpalambing, mahal na mahal ka ng patpat mo oki? I love you so much my baby. Mwamwamwa.
+        </div>
+
+        <div class="letter-footer">
+            With love, Alvin
+        </div>
+    </div>
+
+    <script src="../js/particles.js?v=20261123-compact"></script>
+    <script>
+        // In-line JS to handle transitions and particles
+        function goBack(e) {
+            e.preventDefault();
+            const overlay = document.getElementById('transitionOverlay');
+            overlay.classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = '../index.html#letters';
+            }, 600);
+        }
+
+        // Initialize particles on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ensure particles.js is loaded and the canvas exists
+            if (window.initParticles) {
+                window.initParticles();
+            }
+        });
+    </script>
+    <script src="../js/letters-data.js?v=20261123-compact"></script>
+    <script src="../js/letter-details.js?v=20261123-compact"></script>
+</body>
+</html>

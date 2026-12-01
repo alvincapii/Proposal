@@ -2,6 +2,7 @@
    per letter, starting June 19. Add new letters at the top with the next Friday;
    the newest one becomes Letter of the Week. */
 window.openWhenLetters = [
+    { id: 'want-lambing', label: 'Open if', title: 'You Want Lambing', date: '2026-11-27', color: 'lavender', seal: '\u2665' },
     { id: 'we-feel-giving-up', title: "We Feel We're Ready to Give Up", date: '2026-11-20', color: 'rose', seal: '♡' },
     { id: 'miss-hugs', title: 'You Miss My Hugs', date: '2026-11-13', color: 'butter', seal: '♡' },
     { id: 'miss-us', title: 'You Miss Us', date: '2026-11-06', color: 'blue', seal: '♡' },

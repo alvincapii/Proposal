@@ -28,7 +28,7 @@
 
         const label = document.createElement('span');
         label.className = 'envelope-label';
-        label.textContent = 'Open when';
+        label.textContent = letter.label || 'Open when';
 
         const title = document.createElement('span');
         title.className = 'envelope-title';

@@ -10,5 +10,5 @@
     date.dateTime = letter.date;
     date.textContent = window.formatLetterDate(letter.date);
     header.append(date);
-    document.title = `Open When ${letter.title} · A Letter for You`;
+    document.title = `${letter.label || 'Open When'} ${letter.title} — A Letter for You`;
 })();
