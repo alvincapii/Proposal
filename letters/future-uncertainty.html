@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../js/theme.js?v=20261123-compact"></script>
+    <title>Open When the Uncertainty of the Future Scares You — A Letter for You</title>
+    <link rel="stylesheet" href="../css/main.css?v=20261123-compact">
+    <style>
+        /* In-line CSS to ensure seamless UI with your glassmorphism theme */
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .letter-container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            margin: 40px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .back-link {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            color: var(--accent-rose);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 0.7;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .letter-label {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        .letter-category {
+            font-family: var(--font-script);
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            color: var(--accent-blush);
+            margin: 10px 0;
+        }
+
+        .letter-body {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-main);
+            white-space: pre-wrap; /* Preserves line breaks for a letter feel */
+        }
+
+        .letter-footer {
+            margin-top: 40px;
+            text-align: right;
+            font-family: var(--font-script);
+            font-size: 1.8rem;
+            color: var(--accent-rose);
+        }
+
+        /* Page Transition Overlay */
+        .page-transition-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .page-transition-overlay.fade-out {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+            /* ===============================
+            FIX: LETTER PAGE LAYOUT ISSUES
+            =============================== */
+
+            /* Fix page scrolling + prevent vertical centering issues */
+            body {
+                align-items: flex-start !important;
+                overflow-y: auto !important;
+            }
+
+            /* Make letter container behave better on long content */
+            .letter-container {
+                margin: 100px 20px 60px !important;
+            }
+
+            /* Fix back button so it's always visible and clickable */
+            .back-link {
+                position: absolute !important;
+                top: 20px !important;
+                left: 20px !important;
+
+                z-index: 10;
+            }
+
+            /* Optional: makes long letters feel nicer (scroll inside card instead of breaking page) */
+            .letter-body {
+                max-height: 65vh;
+                overflow-y: auto;
+                padding-right: 10px;
+                text-align: justify;
+            }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="particleCanvas"></canvas>
+    <div id="transitionOverlay" class="page-transition-overlay"></div>
+
+    <div class="letter-container">
+        <a href="../index.html#letters" class="back-link" onclick="goBack(event)">Back to Letters</a>
+
+        <div class="letter-header">
+            <span class="letter-label">Open When</span>
+            <h1 class="letter-category">the Uncertainty of the Future Scares You</h1>
+        </div>
+
+        <div class="letter-body">
+Come here lovelove kooo :&lt; Tabi muna ikaw ni patpat. I wish I could hold your hand right now and give you little kisses on your forehead while you tell me about all the things that are worrying you.
+
+The future can be really scary, no? Especially when there are so many things you want to happen in your life, but there&#39;s no guarantee that everything will turn out the way you imagined. Sometimes, even when nothing is necessarily wrong at the moment, the thought of what could happen tomorrow is enough to make today feel heavy.
+
+But love, you don&#39;t have to figure out your entire life right now. You&#39;re allowed to change your mind, discover new things about yourself, and take a completely different path from the one you originally imagined. You&#39;re still growing, and there are so many versions of yourself that you haven&#39;t had the chance to meet yet.
+
+I hope you don&#39;t spend so much time worrying about the life you&#39;re going to have that you forget to enjoy the life you&#39;re living right now. There are still so many foods we haven&#39;t trieddd, places we haven&#39;t visiteddd, movies we haven&#39;t watcheddd, and silly little memories we haven&#39;t made together.
+
+And if part of what scares Alli is our future together, I understand that too, love. I wish I could give you a little glimpse of our future so you could see us living comfortably together, doing our own things in the same room, deciding what to eat for dinner, and falling asleep beside each other after a long day :&lt; Yung future na hindi na natin pa kailangan mag stay on sleeo calls kasi katabi na natin ang isa’t isa matulog :&lt;
+
+I can&#39;t promise that everything will happen exactly as we&#39;ve imagined it. But I want to keep working towards that future with you. I want us to grow individually and together, learn how to love each other better, and become people our younger selves would be soooo proud of.
+
+You don&#39;t need to have all the answers for me to believe in you, love. Even on the days when you&#39;re unsure of yourself, I&#39;ll still be rooting for you. I want to see you accomplish the things you&#39;ve always dreamed of, and I hope you&#39;ll discover even more things worth dreaming about along the way.
+
+The quote I want to share with you today is: &quot;Be patient toward all that is unsolved in your heart and try to love the questions themselves.&quot;
+
+I picked this quote for you, love, because I know how much you want to have things figured out tulad ng sa school and studies mo po. Sometimes, not knowing what&#39;s going to happen makes it difficult for you to feel at ease, especially when it&#39;s something that matters so much to youuu
+
+But maybe some of the questions you have right now aren&#39;t meant to be answered just yet. Maybe the answers will come naturally as you grow older, experience more things, and learn more about yourself. You don&#39;t have to pressure yourself into finding answers that only time can give youu
+
+Remember that the uncertainty of the future doesn&#39;t only mean that bad things could happen. It also means that there are beautiful things waiting for you that you don&#39;t even know about yet.
+
+One day, I hope we get to sit beside each other and talk about how worried we used to be about the very life we&#39;re finally living. For now, one day at a time lang po lovelove ko. Tomorrow doesn&#39;t need all of you today okii? This is just a simple reminder for my Alli since I know you’ve been stressing about the future a lot recently. I love you, my Alli. I&#39;m looking forward to meeting all the versions of you that the future brings :&gt; mwamwamwa
+        </div>
+
+        <div class="letter-footer">
+            With love, Alvin
+        </div>
+    </div>
+
+    <script src="../js/particles.js?v=20261123-compact"></script>
+    <script>
+        // In-line JS to handle transitions and particles
+        function goBack(e) {
+            e.preventDefault();
+            const overlay = document.getElementById('transitionOverlay');
+            overlay.classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = '../index.html#letters';
+            }, 600);
+        }
+
+        // Initialize particles on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ensure particles.js is loaded and the canvas exists
+            if (window.initParticles) {
+                window.initParticles();
+            }
+        });
+    </script>
+    <script src="../js/letters-data.js?v=20261123-compact"></script>
+    <script src="../js/letter-details.js?v=20261123-compact"></script>
+</body>
+</html>
+
